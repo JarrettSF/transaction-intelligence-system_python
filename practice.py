@@ -231,14 +231,28 @@ def spending_analysis(transactions):
         return None
 
     persons = {}
+    
+    for i in range(len(transactions)):
 
-    for transaction in transactions:
+        if transactions[i]["status"] == "completed":
+            if transactions[i]["customer"] not in persons:
+                persons[transactions[i]["customer"]] = {
+                    "revenue": transactions[i]["amount"],
+                    "total": 1,
+                }
 
-        if transaction["status"] == "completed":
-            customer = transaction["customer"]
-            persons[customer] = persons.get(customer, 0) + transaction["amount"]
+            else: 
+                persons[transactions[i]["customer"]]["revenue"] += transactions[i]["amount"]
+                persons[transactions[i]["customer"]]["total"] += 1
 
-    return persons
+    for person in persons:
+        persons[person]["average"] = persons[person]["revenue"] / persons[person]["total"]
+
+                
+
+            
+
+
 
 
 
