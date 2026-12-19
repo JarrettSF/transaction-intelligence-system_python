@@ -118,32 +118,19 @@ def highest_value_transaction(transaction):
     return high
 
 #returns the lowest value completed transaction
-    def lowest_value_transaction(transactions):
+def lowest_value_transaction(transactions):
 
-        lowest = None
+    lowest = None
 
-        for i in transactions:
-            if i["status"] == "completed":
-                amount = i["amount"]
-                if lowest is None or amount < lowest:
-                    lowest = amount
+    for i in transactions:
+        if i["status"] == "completed":
+            amount = i["amount"]
+            if lowest is None or amount < lowest:
+                lowest = amount
 
-        return lowest
+    return lowest
 
 #returns completed revenue for the any of the categories
-def dynamic_calculation(transactions):
-
-    if transactions == []:
-        return None
-    
-    hold = []
-    
-    for category in transactions:
-        if category["status"] == "completed":
-            hold.append(category["category"])
-
-    unique_categories = []
-
 def dynamic_calculation(transactions):
 
     if transactions == []:
@@ -219,6 +206,46 @@ def customer_revenue_high(transactions):
             name = customer
 
     return name, highest
+#returns the status that the caller wants , example: all pending transactions
+def transaction_search(transactions, status):
+
+    if transactions == []:
+        return []
+
+    if status is None:
+        return []
+
+    status_list = []
+
+    for state in transactions:
+        if state["status"] == status:
+            status_list.append(state)
+        
+
+    return status_list
+
+#spending analysis that identifies each customer's purchasing behavior and determines who contributes the most revenue.
+def spending_analysis(transactions):
+
+    if transactions == None:
+        return None
+
+    persons = {}
+
+    for transaction in transactions:
+
+        if transaction["status"] == "completed":
+            customer = transaction["customer"]
+            persons[customer] = persons.get(customer, 0) + transaction["amount"]
+
+    return persons
+
+
+
+
+
+
+    
 
     
     
