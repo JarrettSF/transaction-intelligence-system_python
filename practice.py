@@ -284,7 +284,27 @@ def spending_analysis(transactions):
 
 
             print(persons[person][data])
-                
+
+#identify duplicate ids in dictionary of transactions and return them
+def identify_duplicates(transactions):
+
+    duplicates = {}
+    new_duplicates = set()
+
+    for i in range(len(transactions)):
+
+        if transactions[i]["id"] not in duplicates:
+            duplicates[transactions[i]["id"]] = 1
+        else:
+            duplicates[transactions[i]["id"]] += 1
+
+    for duplicate in duplicates:    
+        if duplicates[duplicate] > 1:
+            new_duplicates.add(duplicate)
+
+
+    return new_duplicates
+
 
 
 # everything below this line is just stuff im working on
