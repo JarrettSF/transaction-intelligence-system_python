@@ -287,7 +287,7 @@ def spending_analysis(transactions):
                 
 
 
-
+# everything below this line is just stuff im working on
 node3 = ListNode(30)
 node2 = ListNode(20, node3)
 node1 = ListNode(10, node2)
