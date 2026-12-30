@@ -303,9 +303,39 @@ def identify_duplicates(transactions):
             new_duplicates.add(duplicate)
 
 
-    return new_duplicates
+    return list(new_duplicates)
+
+#highest amount spent for each customer and their average spent
+def spending_report(transactions):
+
+    customers = {
+
+        }
+    
+    
+    for i in range(len(transactions)):
+        if transactions[i]["customer"] not in customers:
+            if transactions[i]["status"] == "completed":
+                customers[transactions[i]["customer"]] = {}
+                customers[transactions[i]["customer"]]["total"] = 1
+                customers[transactions[i]["customer"]]["amount"] = transactions[i]["amount"]
+                customers[transactions[i]["customer"]]["highest_transaction"] = transactions[i]["amount"]
+                    
+        else:
+            if transactions[i]["status"] == "completed":
+                    customers[transactions[i]["customer"]]["total"] += 1
+                    customers[transactions[i]["customer"]]["amount"] += transactions[i]["amount"]
+                    if transactions[i]["amount"] > customers[transactions[i]["customer"]]["highest_transaction"]:
+                        customers[transactions[i]["customer"]]["highest_transaction"] = transactions[i]["amount"]
+        
+    for customer in customers:
+                
+        customers[customer]["average"] = customers[customer]["amount"] / customers[customer]["total"]
+
+    return customers
 
 
+"""
 
 # everything below this line is just stuff im working on
 node3 = ListNode(30)
@@ -331,3 +361,4 @@ print(total)
     
 
 
+"""
