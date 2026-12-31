@@ -334,6 +334,58 @@ def spending_report(transactions):
 
     return customers
 
+#passed in customers from the prior function and returned top spender, most transactions, highest indivdual transaction and organized customer ranked by amount
+def top_customer(customers):
+    highest_amount = 0
+    total = 0
+    highest_transaction = 0
+    lowest_transaction = 0
+    name = ""
+    n = ""
+    na = ""
+    for customer in customers:
+        if customers[customer]["amount"] > highest_amount:
+            highest_amount = customers[customer]["amount"]
+            name = customer
+        if customers[customer]["total"] > total:
+            total = customers[customer]["total"]
+            n = customer
+        if customers[customer]["highest_transaction"] > highest_transaction:
+            highest_transaction = customers[customer]["highest_transaction"]
+            na = customer
+
+    print("Top Spending Customer: ", name, " - ", highest_amount)
+    print("Most Transactions: ", n, " - ", total)
+    print(" Highest Individual Transaction: ", na, " - ", highest_transaction)
+
+    
+    for customer in customers:
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 """
 
