@@ -358,8 +358,24 @@ def top_customer(customers):
     print("Most Transactions: ", n, " - ", total)
     print(" Highest Individual Transaction: ", na, " - ", highest_transaction)
 
-    
-    for customer in customers:
+    #rank customer amount highest to least
+    remaining = customers.copy()
+    rank = 1
+
+    while remaining:
+        highest = 0
+        name = " "
+        for customer in remaining:
+            if remaining[customer]["amount"] > highest:
+                highest = remaining[customer]["amount"]
+                name = customer
+
+        print( rank, name, remaining[name]["amount"])
+
+        del remaining[name]
+        rank += 1
+
+
 
 
 
